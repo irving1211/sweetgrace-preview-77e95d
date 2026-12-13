@@ -19,7 +19,10 @@
   };
   // hide the sticky order button while the builder it points to is on screen
   const sticky = document.querySelector('.sticky');
-  new IntersectionObserver(([e]) => { sticky.hidden = e.isIntersecting; }, { threshold: 0.1 }).observe(form);
+  // (also while the hero's own button is on screen)
+  const seen = new Set();
+  const io = new IntersectionObserver(es => { es.forEach(e => e.isIntersecting ? seen.add(e.target) : seen.delete(e.target)); sticky.hidden = seen.size > 0; }, { threshold: 0.1 });
+  io.observe(form); io.observe(document.querySelector('[data-hero-cta]'));
   form.addEventListener('change', build);
   form.addEventListener('submit', e => e.preventDefault());
   build();
