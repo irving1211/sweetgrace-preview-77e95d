@@ -1,0 +1,24 @@
+/* Portada: full-bleed cake photos */
+.v3 { position: relative; max-width: none; padding: 0; gap: 0; display: block; background: var(--plum-deep); color: #fff; min-height: calc(100svh - 104px); overflow: hidden; }
+.strip { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr; }
+.strip .ph { width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
+.ph-jacob, .ph-flores { display: none; }
+.v3::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(46, 31, 61, 0) 30%, rgba(46, 31, 61, .82) 62%, #2e1f3d 100%); }
+.v3 .hero-text { position: relative; z-index: 2; display: flex; flex-direction: column; justify-content: flex-end; min-height: calc(100svh - 104px); padding: 20px 18px 24px; }
+.v3 .kicker { color: #ffd1ec; }
+.v3 h1 { color: #fff; margin-bottom: 14px; }
+.v3 h1 b { color: #ffd1ec; }
+.v3 .trust p, .v3 .trust strong { color: #fff; }
+.v3 .btn { background: #fff; color: var(--plum-deep); }
+.v3 .btn:hover { background: #ffd1ec; }
+.v3 .textlink { color: #fff; }
+@media (min-width: 760px) {
+  .v3, .v3 .hero-text { min-height: min(calc(100vh - 104px), 760px); }
+  .strip { grid-template-columns: 1fr 1.1fr 1fr; gap: 4px; }
+  .ph-jacob, .ph-flores { display: block; }
+  .v3::after { background: linear-gradient(180deg, rgba(46, 31, 61, 0) 35%, rgba(46, 31, 61, .7) 70%, #2e1f3d 100%); }
+  .v3 .hero-text { display: grid; grid-template-columns: 1.4fr 1fr; align-content: end; column-gap: 48px; padding: 32px clamp(16px, 4vw, 40px) 36px; max-width: 80rem; margin: 0 auto; }
+  .v3 .kicker { grid-column: 1 / -1; }
+  .v3 h1 { grid-row: 2 / 4; margin: 0; font-size: clamp(52px, 7.6vw, 112px); white-space: nowrap; }
+  .v3 .trust, .v3 .actions { grid-column: 2; }
+}
