@@ -1,0 +1,7 @@
+/* Without scripts every question stays open and the plain WhatsApp link shows. */
+.step .step-body, .step > .step-h { display: revert !important; }
+.step { padding: 14px !important; }
+.step-sum, .days, .ticket .progress { display: none !important; }
+.order .ticket-bar { display: flex !important; }
+.order .send .when-ready { display: inline !important; }
+.order .send .when-missing { display: none !important; }

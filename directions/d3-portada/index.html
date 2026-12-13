@@ -9,6 +9,7 @@
 <link rel="preload" as="image" imagesrcset="img/cake-crowns-400.webp 400w, img/cake-crowns-640.webp 640w, img/cake-crowns-960.webp 960w" imagesizes="(min-width: 760px) 34vw, 100vw" fetchpriority="high">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="hero.css">
+<noscript><link rel="stylesheet" href="nojs.css"></noscript>
 <link rel="canonical" href="https://sweetgraceheavenlycakes.com/">
 <meta property="og:url" content="https://sweetgraceheavenlycakes.com/">
 <meta property="og:type" content="website">
@@ -64,44 +65,70 @@
       <a class="btn" href="#pedido"><span class="es">Diseña tu bizcocho</span><span class="en">Design your cake</span></a>
       <a class="textlink" href="https://order.online/store/sweet-grace-heavenly-cakes-876366" rel="noopener"><span class="es">Ordenar para recoger</span><span class="en">Order for pickup</span></a>
     </div>
-  </div>
+    </div>
 </section>
 
-<section id="pedido" class="builder" aria-labelledby="pedido-h">
+<section id="pedido" class="builder order" aria-labelledby="pedido-h">
   <div class="builder-head">
+    <p class="order-kicker"><span class="es">4 toques · sin escribir</span><span class="en">4 taps · no typing</span></p>
     <h2 id="pedido-h"><span class="es">Arma tu bizcocho</span><span class="en">Build your cake</span></h2>
-    <p><span class="es">Elige, y te lo mandamos listo a WhatsApp. Tú solo añades tu foto.</span><span class="en">Pick, and we send it ready to WhatsApp. You just add your photo.</span></p>
+    <p><span class="es">Elige y te lo mandamos listo a WhatsApp. Tu foto de inspiración la adjuntas en el chat.</span><span class="en">Pick, and we send it ready to WhatsApp. You attach your inspiration photo in the chat.</span></p>
   </div>
-  <form class="builder-grid" data-builder>
+  <form class="order-grid" data-builder>
     <div class="steps">
-      <fieldset>
-        <legend><span class="es">1. Tamaño</span><span class="en">1. Size</span></legend>
-        <label class="opt"><input type="radio" name="size" value="1/2 libra (7 pulgadas)" checked><span><b>½ libra</b> <span class="es">7" · dos capas · $65</span><span class="en">7" · double layer · $65</span></span></label>
-        <label class="opt"><input type="radio" name="size" value="1 libra (10 pulgadas)"><span><b>1 libra</b> <span class="es">10" · dos capas · $95</span><span class="en">10" · double layer · $95</span></span></label>
-      </fieldset>
-      <fieldset>
-        <legend><span class="es">2. Sabor</span><span class="en">2. Flavor</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="flavor" value="Piña" checked><span class="es">Piña</span><span class="en">Pineapple</span></label>
-          <label class="chip"><input type="radio" name="flavor" value="Guayaba"><span class="es">Guayaba</span><span class="en">Guava</span></label>
-          <label class="chip"><input type="radio" name="flavor" value="Caramelo"><span class="es">Caramelo</span><span class="en">Caramel</span></label>
-          <label class="chip"><input type="radio" name="flavor" value="Chocolate"><span>Chocolate</span></label>
-          <label class="chip"><input type="radio" name="flavor" value="No sé, recomiéndenme"><span class="es">Recomiéndenme</span><span class="en">Surprise me</span></label>
+      <fieldset class="step open" data-step="size">
+        <legend class="step-h"><span class="n" aria-hidden="true">1</span><span class="es">Tamaño</span><span class="en">Size</span></legend>
+        <button type="button" class="step-sum" data-open="size" hidden><span class="n" aria-hidden="true">1</span><output data-out="size"></output><span class="edit"><span class="es">Cambiar</span><span class="en">Change</span></span></button>
+        <div class="step-body sizes">
+          <label class="size"><input type="radio" name="size" value="1/2 libra (7 pulgadas)" data-label="½ libra · 7&quot;" data-price="65"><img src="img/cake-half-libra-640.webp" srcset="img/cake-half-libra-640.webp 640w, img/cake-half-libra-800.webp 800w" sizes="(min-width: 960px) 220px, 44vw" width="640" height="480" alt="" loading="lazy" decoding="async"><b>½ libra</b><span>7" · <span class="es">dos capas</span><span class="en">double layer</span></span><em class="price">$65</em></label>
+          <label class="size"><input type="radio" name="size" value="1 libra (10 pulgadas)" data-label="1 libra · 10&quot;" data-price="95"><img src="img/cake-1-libra-480.webp" srcset="img/cake-1-libra-240.webp 240w, img/cake-1-libra-480.webp 480w, img/cake-1-libra-960.webp 960w" sizes="(min-width: 960px) 220px, 44vw" width="480" height="360" alt="" loading="lazy" decoding="async"><b>1 libra</b><span>10" · <span class="es">dos capas</span><span class="en">double layer</span></span><em class="price">$95</em></label>
         </div>
       </fieldset>
-      <fieldset>
-        <legend><span class="es">3. Ocasión y fecha</span><span class="en">3. Occasion and date</span></legend>
-        <div class="chips">
-          <label class="chip"><input type="radio" name="occasion" value="Cumpleaños" checked><span class="es">Cumpleaños</span><span class="en">Birthday</span></label>
-          <label class="chip"><input type="radio" name="occasion" value="Boda"><span class="es">Boda</span><span class="en">Wedding</span></label>
-          <label class="chip"><input type="radio" name="occasion" value="Baby shower"><span>Baby shower</span></label>
-          <label class="chip"><input type="radio" name="occasion" value="Otra"><span class="es">Otra</span><span class="en">Other</span></label>
+      <fieldset class="step" data-step="flavor">
+        <legend class="step-h"><span class="n" aria-hidden="true">2</span><span class="es">Sabor</span><span class="en">Flavor</span></legend>
+        <button type="button" class="step-sum" data-open="flavor" hidden><span class="n" aria-hidden="true">2</span><output data-out="flavor"></output><span class="edit"><span class="es">Cambiar</span><span class="en">Change</span></span></button>
+        <div class="step-body picks">
+          <label class="pick"><input type="radio" name="flavor" value="Piña"><i class="dot" style="--c:#f4c84a"></i><span class="es">Piña</span><span class="en">Pineapple</span></label>
+          <label class="pick"><input type="radio" name="flavor" value="Guayaba"><i class="dot" style="--c:#e5627a"></i><span class="es">Guayaba</span><span class="en">Guava</span></label>
+          <label class="pick"><input type="radio" name="flavor" value="Caramelo"><i class="dot" style="--c:#c98a3d"></i><span class="es">Caramelo</span><span class="en">Caramel</span></label>
+          <label class="pick"><input type="radio" name="flavor" value="Chocolate"><i class="dot" style="--c:#5a3524"></i><span>Chocolate</span></label>
+          <label class="pick wide"><input type="radio" name="flavor" value="No sé, recomiéndenme"><i class="dot" style="--c:conic-gradient(#f4c84a 0 25%,#e5627a 0 50%,#c98a3d 0 75%,#5a3524 0)"></i><span class="es">No sé, recomiéndenme</span><span class="en">Not sure, recommend one</span></label>
         </div>
-        <label class="field date"><span class="es">Fecha de tu celebración</span><span class="en">Date of your celebration</span><input type="date" name="date"></label>
       </fieldset>
-      <a class="btn wa" data-wa href="https://wa.me/19782589418"><span class="es">Enviar por WhatsApp</span><span class="en">Send on WhatsApp</span></a>
-      <p class="fine"><span class="es">Los diseños personalizados se cotizan por WhatsApp. Adjunta tu foto de inspiración en el chat.</span><span class="en">Custom designs are priced on WhatsApp. Attach your inspiration photo in the chat.</span></p>
+      <fieldset class="step" data-step="occasion">
+        <legend class="step-h"><span class="n" aria-hidden="true">3</span><span class="es">Ocasión</span><span class="en">Occasion</span></legend>
+        <button type="button" class="step-sum" data-open="occasion" hidden><span class="n" aria-hidden="true">3</span><output data-out="occasion"></output><span class="edit"><span class="es">Cambiar</span><span class="en">Change</span></span></button>
+        <div class="step-body picks">
+          <label class="pick"><input type="radio" name="occasion" value="Cumpleaños"><span class="es">Cumpleaños</span><span class="en">Birthday</span></label>
+          <label class="pick"><input type="radio" name="occasion" value="Boda"><span class="es">Boda</span><span class="en">Wedding</span></label>
+          <label class="pick"><input type="radio" name="occasion" value="Baby shower"><span>Baby shower</span></label>
+          <label class="pick"><input type="radio" name="occasion" value="Quinceañera"><span>Quinceañera</span></label>
+          <label class="pick wide"><input type="radio" name="occasion" value="Otra"><span class="es">Otra</span><span class="en">Other</span></label>
+        </div>
+      </fieldset>
+      <fieldset class="step" data-step="date">
+        <legend class="step-h"><span class="n" aria-hidden="true">4</span><span class="es">¿Para qué día?</span><span class="en">For which day?</span></legend>
+        <button type="button" class="step-sum" data-open="date" hidden><span class="n" aria-hidden="true">4</span><output data-out="date"></output><span class="edit"><span class="es">Cambiar</span><span class="en">Change</span></span></button>
+        <div class="step-body">
+          <div class="days" data-days role="radiogroup" aria-label="Fecha"></div>
+          <label class="field other-date"><span class="es">Otra fecha</span><span class="en">Another date</span><input type="date" name="date-other"></label>
+        </div>
+      </fieldset>
     </div>
+    <aside class="ticket" aria-live="polite">
+      <p class="ticket-h"><span class="es">Tu pedido</span><span class="en">Your order</span></p>
+      <ol class="ticket-lines">
+        <li data-line="size"><span class="es">Tamaño</span><span class="en">Size</span><b data-out="size">—</b></li>
+        <li data-line="flavor"><span class="es">Sabor</span><span class="en">Flavor</span><b data-out="flavor">—</b></li>
+        <li data-line="occasion"><span class="es">Ocasión</span><span class="en">Occasion</span><b data-out="occasion">—</b></li>
+        <li data-line="date"><span class="es">Día</span><span class="en">Day</span><b data-out="date">—</b></li>
+      </ol>
+      <div class="ticket-bar">
+        <p class="ticket-meta"><span class="progress" data-progress>0/4</span><span class="total" data-total></span></p>
+        <a class="btn wa send" data-wa href="https://wa.me/19782589418"><span class="when-ready"><span class="es">Enviar por WhatsApp</span><span class="en">Send on WhatsApp</span></span><span class="when-missing" data-missing></span></a>
+      </div>
+      <p class="fine"><span class="es">El diseño se cotiza por WhatsApp. Adjunta tu foto de inspiración en el chat.</span><span class="en">The design is priced on WhatsApp. Attach your inspiration photo in the chat.</span></p>
+    </aside>
   </form>
 </section>
 
