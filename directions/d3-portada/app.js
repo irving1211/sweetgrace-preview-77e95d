@@ -3,11 +3,18 @@
   const html = document.documentElement;
   const saved = localStorage.getItem('sg-lang');
   if (saved === 'en' || saved === 'es') html.lang = saved;
-  const toggle = document.querySelector('[data-lang-toggle]');
-  toggle.addEventListener('click', () => {
+  document.querySelectorAll('[data-lang-toggle]').forEach(t => t.addEventListener('click', () => {
     html.lang = html.lang === 'es' ? 'en' : 'es';
     localStorage.setItem('sg-lang', html.lang);
-  });
+  }));
+
+  // phone menu: opens under the header, closes on a link, Escape or a tap outside
+  const top = document.querySelector('.top'), mb = document.querySelector('[data-menu]');
+  const setMenu = o => { top.classList.toggle('open', o); mb.setAttribute('aria-expanded', String(o)); };
+  mb.addEventListener('click', () => setMenu(!top.classList.contains('open')));
+  document.querySelector('#menu').addEventListener('click', e => { if (e.target.closest('a')) setMenu(false); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && top.classList.contains('open')) { setMenu(false); mb.focus(); } });
+  document.addEventListener('click', e => { if (!top.contains(e.target)) setMenu(false); });
 
   // Order builder v2: one question open at a time, day tiles, live ticket, WhatsApp message in Spanish.
   const form = document.querySelector('[data-builder]');
@@ -102,7 +109,7 @@
   });
   form.querySelectorAll('[data-open]').forEach(b => { b.hidden = false; b.addEventListener('click', () => open(b.dataset.open, true)); });
   wa.addEventListener('click', e => { const miss = render(); if (miss) { e.preventDefault(); open(miss, true); } });
-  document.querySelector('[data-lang-toggle]').addEventListener('click', () => setTimeout(render));
+  document.querySelectorAll('[data-lang-toggle]').forEach(t => t.addEventListener('click', () => setTimeout(render)));
   form.addEventListener('submit', e => e.preventDefault());
   open('size', false, true);
   render();
